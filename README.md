@@ -15,7 +15,6 @@ Suite de automatización de pruebas End-to-End (E2E) y de servicios REST desarro
 
 ## 📁 Estructura del Proyecto
 
-```text
 qa_automation_final/
 │
 ├── data/                               # Fuentes de datos externas (DDT)
@@ -45,3 +44,23 @@ qa_automation_final/
 ├── pytest.ini                          # Configuración global y marcadores de Pytest
 ├── requirements.txt                    # Dependencias del proyecto
 └── README.md                           # Documentación del proyecto
+
+Dependencias:
+Python 3.14.5, 
+pytest-9.1.1, 
+Faker: 40.54.0
+check: 3.1.0 
+html: 4.2.0 
+
+🚀 Ejecución de las Pruebas
+python -m pytest -v --html=reporte_final_qa.html --self-contained-html
+
+Para ejecucion selctiva
+python -m pytest -v tests/[Nombre del test especifico que desea ejecutar]
+
+📋 Cobertura de Casos de Prueba
+Autenticación: UItest_login.py Login exitoso (standard_user), usuario bloqueado, credenciales inválidas y campos vacíos (JSON).
+Inventario: UItest_inventory.py Validación de título de página/pestaña, presencia de productos y visibilidad de componentes clave (menú, carrito, filtros).
+Carrito: UItest_cart.py Agregado de producto, actualización de contador (badge), cambio de estado de botón y verificación dentro del carrito.
+Checkout: E2EUItest_checkout.py Flujo completo desde login hasta confirmación de orden con múltiples clientes (CSV).
+Endpoints: RESTAPItest_jsonplaceholder_api.py GET recurso válido (200), GET recurso inexistente (404), POST creación de recurso (201) y DELETE eliminación (200).
